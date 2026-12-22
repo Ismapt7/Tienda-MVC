@@ -1,0 +1,18 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+## Build / Publish
+PublishProfiles/
+*.pubxml
+*.publishproj
+
+## Others
+TestResults/
+*.DS_Store
+Thumbs.db

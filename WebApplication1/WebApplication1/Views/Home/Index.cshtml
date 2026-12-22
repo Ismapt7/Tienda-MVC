@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="hero-banner shadow-sm p-5 my-4 text-center">
+    <p class="text-uppercase small mb-2" style="letter-spacing: 1px; opacity: 0.9;">Bienvenido</p>
+    <h1 class="fw-bold mb-3">Tienda</h1>
+    <p class="lead mb-4">Lleva el control de tus productos, precios y categorías en un solo lugar.</p>
+    <a asp-controller="Productos" asp-action="Index" class="btn btn-light btn-lg px-4">Ver productos</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center p-4">
+            <div class="fs-1 mb-2">📦</div>
+            <h5 class="fw-semibold">Productos</h5>
+            <p class="text-muted mb-4">Registra, edita y elimina los productos de la tienda.</p>
+            <a asp-controller="Productos" asp-action="Index" class="btn btn-outline-success mt-auto">Entrar</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center p-4">
+            <div class="fs-1 mb-2">🏷️</div>
+            <h5 class="fw-semibold">Categorías</h5>
+            <p class="text-muted mb-4">Organiza tus productos por grupos para encontrarlos fácil.</p>
+            <a asp-controller="Categorias" asp-action="Index" class="btn btn-outline-success mt-auto">Entrar</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center p-4">
+            <div class="fs-1 mb-2">➕</div>
+            <h5 class="fw-semibold">Nuevo producto</h5>
+            <p class="text-muted mb-4">Agrega un producto nuevo al catálogo de la tienda.</p>
+            <a asp-controller="Productos" asp-action="Create" class="btn btn-outline-success mt-auto">Agregar</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+@model WebApplication1.Models.Producto
+
+@{
+    ViewData["Title"] = "Eliminar producto";
+}
+
+<div class="mb-3">
+    <h1 class="h3 mb-1 text-danger">Eliminar producto</h1>
+    <p class="text-muted mb-0">¿Seguro que deseas eliminar este producto? Esta acción no se puede deshacer.</p>
+</div>
+
+<div class="card shadow-sm border-danger-subtle">
+    <div class="card-body p-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-3 text-muted">Nombre</dt>
+            <dd class="col-sm-9 fw-semibold">@Model.Nombre</dd>
+
+            <dt class="col-sm-3 text-muted">Detalle</dt>
+            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Detalle) ? "-" : Model.Detalle)</dd>
+
+            <dt class="col-sm-3 text-muted">Precio (S/)</dt>
+            <dd class="col-sm-9">S/ @Model.Precio</dd>
+
+            <dt class="col-sm-3 text-muted">Stock</dt>
+            <dd class="col-sm-9">@Model.Stock</dd>
+
+            <dt class="col-sm-3 text-muted">Categoría (ID)</dt>
+            <dd class="col-sm-9">@Model.CategoriaId</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <form asp-action="Delete" class="d-flex gap-2">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 0;
+  color: #333;
+}
+
+.navbar-brand {
+  letter-spacing: 0.2px;
+}
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #1f6f54, #4aa37a);
+  color: #fff;
+  border-radius: 1rem;
+}
+
+.table thead th {
+  background-color: #f3f7f5;
+  border-bottom-width: 1px;
+}
+
+.btn-success {
+  background-color: #2f855f;
+  border-color: #2f855f;
+}
+
+.btn-success:hover {
+  background-color: #276d4f;
+  border-color: #276d4f;
+}
+
+/* footer al pie con flex layout en el body */
+
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: #7fc2a3;
+  box-shadow: 0 0 0 0.2rem rgba(47, 133, 95, 0.15);
+}

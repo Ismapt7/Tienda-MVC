@@ -1,0 +1,72 @@
+@model IEnumerable<WebApplication1.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-1">Productos</h1>
+        <p class="text-muted mb-0">Administra el catálogo de la tienda.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-success">+ Nuevo producto</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Nombre</th>
+                        <th>Detalle</th>
+                        <th>Precio (S/)</th>
+                        <th>Stock</th>
+                        <th>Categoría</th>
+                        <th class="text-end pe-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">No hay productos registrados todavía.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            var filaClase = item.Stock == 0 ? "table-danger" : (item.Stock <= 5 ? "table-warning" : "");
+                            <tr class="@filaClase">
+                                <td class="ps-4 fw-semibold">@item.Nombre</td>
+                                <td class="text-muted">@item.Detalle</td>
+                                <td>S/ @item.Precio</td>
+                                <td>
+                                    @if (item.Stock == 0)
+                                    {
+                                        <span class="badge text-bg-danger">Agotado</span>
+                                    }
+                                    else if (item.Stock <= 5)
+                                    {
+                                        <span class="badge text-bg-warning">@item.Stock (bajo)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge text-bg-success">@item.Stock</span>
+                                    }
+                                </td>
+                                <td>@item.Categoria?.Nombre</td>
+                                <td class="text-end pe-4">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
